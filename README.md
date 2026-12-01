@@ -49,5 +49,7 @@ the plugin's `afterBuild` callback fires.
 - These components are trivial, so the wasted time is small here (under one second for 1000
   components) and the total build time does not move outside run-to-run noise. The cost grows with
   the cost of each module's declaration.
-- Watch mode was not exercised with the patch. `bundled` is reset in `watchChange`, which suggests
-  it keeps working, but this was not run.
+- Watch mode was checked with the patch on Vite only: `vite build --watch` with two formats still
+  updated the emitted declarations after each of four successive edits to Vue components (`bundled`
+  is reset in `watchChange`). Adding or removing files, plain `.ts` modules and other bundlers were
+  not tried.
